@@ -22,31 +22,10 @@ Data Types: PHP supports a variety of data types, including strings, integers, b
 
 Control Structures: If-else, loops (for, while, foreach), and switch statements were also discussed.
 
-Functions: Functions are defined using the function keyword followed by a name and parentheses for parameters.
+Functions: Functions are defined using the function keyword followed by a name and parentheses for parameters.* 
 
-<?php
-$say = "hello";
 
-Example:
-
-<?php
-
-namespace App\Http\Controllers;
-
-use Illuminate\Http\Request;
-
-class testController extends Controller
-{
-    public function index(){
-
-        $nguyet = "Nguyen say Hello";
-        echo $nguyet;
-    return view('testView');
-    }
-    
-}
 Review Outcome: The user story was successfully completed. All the key elements of PHP syntax were clearly understood, including variables, operators, loops, and control structures. php Syntax
-
 
 # User Story 2:
 
@@ -65,7 +44,6 @@ Break & Continue: These keywords allow control over the flow of loops, with brea
 Function Calls: Functions were discussed as a method for breaking up code into reusable pieces, with the return statement used to output values.
 
 Review Outcome: The task was completed successfully. All concepts related to control structures in PHP were covered effectively, and understanding of how to manage control flow in PHP was demonstrated.
-
 
 # User Story 3:
 
