@@ -3,7 +3,7 @@ Review user stories of Sprint on 22 August 2025
 
 OK
 
-The 2nd Sprint Tasks:[text](url)
+The 2nd Sprint Tasks:
 
 
 User Story 1:
