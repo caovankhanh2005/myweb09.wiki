@@ -1,12 +1,12 @@
-Sprint Review
-Review user stories of Sprint on 22 August 2025
+#Sprint Review
+#Review user stories of Sprint on 22 August 2025
 
 OK
 
-The 2nd Sprint Tasks:
+#The 2nd Sprint Tasks:
 
 
-User Story 1:
+#User Story 1:
 
 The goal was to understand the foundational syntax of PHP and its usage in writing dynamic and efficient PHP code.
 
@@ -27,7 +27,7 @@ Functions: Functions are defined using the function keyword followed by a name a
 Review Outcome: The user story was successfully completed. All the key elements of PHP syntax were clearly understood, including variables, operators, loops, and control structures. php Syntax
 
 
-User Story 2:
+#User Story 2:
 
 php programming Control The goal of this user story was to explore how PHP manages program flow, including loops, conditional statements, and function control.
 
@@ -46,7 +46,7 @@ Function Calls: Functions were discussed as a method for breaking up code into r
 Review Outcome: The task was completed successfully. All concepts related to control structures in PHP were covered effectively, and understanding of how to manage control flow in PHP was demonstrated.
 
 
-User Story 3:
+#User Story 3:
 
 Methods This user story focused on understanding PHP methods, which are essential for structuring and organizing code, particularly in object-oriented programming.
 
@@ -66,7 +66,7 @@ Review Outcome: This user story was completed successfully. The concept of metho
 
 
 
-User Story 4:
+#User Story 4:
 
 Php in Web App Development This user story emphasized the role of PHP in the broader context of web application development.
 
