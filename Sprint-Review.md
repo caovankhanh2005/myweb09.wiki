@@ -3,7 +3,7 @@
 
 OK
 
-#The 2nd Sprint Tasks:
+# The 2nd Sprint Tasks:
 
 
 # User Story 1:
@@ -24,6 +24,27 @@ Control Structures: If-else, loops (for, while, foreach), and switch statements 
 
 Functions: Functions are defined using the function keyword followed by a name and parentheses for parameters.
 
+<?php
+$say = "hello";
+
+Example:
+
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+
+class testController extends Controller
+{
+    public function index(){
+
+        $nguyet = "Nguyen say Hello";
+        echo $nguyet;
+    return view('testView');
+    }
+    
+}
 Review Outcome: The user story was successfully completed. All the key elements of PHP syntax were clearly understood, including variables, operators, loops, and control structures. php Syntax
 
 
