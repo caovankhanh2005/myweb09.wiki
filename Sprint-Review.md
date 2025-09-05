@@ -142,3 +142,7 @@ Hiệu ứng đồ họa
 Thư viện có sẵn: Bootstrap
 
 https://getbootstrap.com/docs/5.3/getting-started/introduction/
+
+# Output of Sprint 3
+
+![alt](https://github.com/caovankhanh2005/myweb09/blob/main/img/output_US5_7.png)
