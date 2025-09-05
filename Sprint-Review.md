@@ -85,4 +85,31 @@ Frameworks: Tools like Laravel make PHP development even more efficient by offer
 
 Review Outcome: This user story was successfully completed. PHP's role in web development was clearly understood, including its ability to create dynamic pages, interact with databases, and manage sessions.
 
+# Sprint Meeting 3: <Module & Review>
+
+# User Strong 5: Route
+
+## Route Introduction
+Điều khiển / định tuyến bộ điều khiển (Controller) thực hiện gửi dữ liệu (Model) ra bộ hiển hiển thị (View).
+
+# User Story 6: Controllers
+
+## Nội Dung
+
+Xử lí logic công việc giữa dữ liệu (Model) và giao diện (View)
+
+## code:
+php artisan make:controller SinhvienController
+
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+
+class SinhvienController extends Controller
+{
+    //
+}
+
 
