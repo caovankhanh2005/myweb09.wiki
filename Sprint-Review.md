@@ -99,6 +99,12 @@ Review Outcome: This user story was successfully completed. PHP's role in web de
 Xử lí logic công việc giữa dữ liệu (Model) và giao diện (View)
 
 ## code:
+
+SinhvienController.php
+
+Path: App\Http\Controllers\SinhvienController
+
+```
 php artisan make:controller SinhvienController
 
 <?php
@@ -111,5 +117,8 @@ class SinhvienController extends Controller
 {
     //
 }
+
+```
+
 
 
