@@ -111,11 +111,9 @@ class SinhvienController extends Controller
 {
     public function hienthiSinhvien(){
       
-        
+      $diachi ="Dai hoc Phenika";
     
-        
-
-        return(view('SinhVien', compact('')));
+        return(view('SinhVien', compact('diachi')));
     }
 }
 
@@ -142,6 +140,19 @@ Hiệu ứng đồ họa
 Thư viện có sẵn: Bootstrap
 
 https://getbootstrap.com/docs/5.3/getting-started/introduction/
+
+## code
+
+```
+<html>
+<body>
+   
+      <p>Tôi là Khánh </p> {{$diachi}}
+</body>
+
+</html>
+
+```
 
 # Output of Sprint 3
 
