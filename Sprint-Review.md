@@ -107,16 +107,18 @@ Path: App\Http\Controllers\SinhvienController
 ```
 php artisan make:controller SinhvienController
 
-<?php
-
-namespace App\Http\Controllers;
-
-use Illuminate\Http\Request;
-
 class SinhvienController extends Controller
 {
-    //
+    public function hienthiSinhvien(){
+      
+        
+    
+        
+
+        return(view('SinhVien', compact('')));
+    }
 }
+
 
 ```
 # User Story 7: View
