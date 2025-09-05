@@ -135,3 +135,7 @@ php artisan make:view SinhVien
 ```
 do SinhVienController điều khiển
 
+Hiệu ứng đồ họa
++ CSS
++ JavaScript
+
