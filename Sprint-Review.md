@@ -119,6 +119,17 @@ class SinhvienController extends Controller
 }
 
 ```
+# User Story 7: View
 
+Hiển thị dữ liệu tới người dùng
+Giao diện cho đầu vào dữ liệu người dùng. 
 
+## Code
+
+Resources\Views\SinhVien.blade.php
+
+```
+php artisan make:view SinhVien
+```
+do SinhVienController điều khiển
 
