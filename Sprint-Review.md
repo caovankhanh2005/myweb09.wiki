@@ -267,3 +267,65 @@ Student.blade.php
 </div>
 ```
 ### Review
+
+
+## User Story 10: CRUD
+CRUD operations are the basic functions for interacting with data in a database:
+
+Create: Insert new records into the database.
+
++ Read: Retrieve records from the database.
+
++ Update: Modify existing records in the database.
+
++ Delete: Remove records from the database.
+
+In the context of your health management system, CRUD operations would handle tasks like adding new patients, viewing patient data, updating records, and deleting old data (e.g., when a patient's record is no longer needed).
+
++ Example Code for a Health Management System using ORM (SQLAlchemy) Let’s say you’re using Flask for the backend and SQLAlchemy as the ORM. Here's an example of how you might structure the code for the Patient model and CRUD operations. CRUD Operations (Using ORM)
+Create
+
+```
+def create_patient(name, birth_date, medical_history=None):
+    new_patient = Patient(name=name, birth_date=birth_date, medical_history=medical_history)
+    db.session.add(new_patient)
+    db.session.commit()
+    return new_patient
+```
+
+Read (Retrieve All Patients)
+
+```
+def get_all_patients():
+    return Patient.query.all()
+Read (Retrieve a Single Patient by ID)
+def get_patient_by_id(patient_id):
+    return Patient.query.get(patient_id)
+```
+
+Update (Modify Patient Data)
+
+```
+def update_patient(patient_id, name=None, birth_date=None, medical_history=None):
+    patient = Patient.query.get(patient_id)
+    if patient:
+        if name:
+            [patient.name](http://patient.name/) = name
+        if birth_date:
+            patient.birth_date = birth_date
+        if medical_history:
+            patient.medical_history = medical_history
+        db.session.commit()
+    return patient
+```
+
+Delete (Remove a Patient)
+
+```
+def delete_patient(patient_id):
+    patient = Patient.query.get(patient_id)
+    if patient:
+        db.session.delete(patient)
+        db.session.commit()
+    return patient
+```
