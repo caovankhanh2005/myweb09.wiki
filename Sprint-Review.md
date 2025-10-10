@@ -159,3 +159,111 @@ https://getbootstrap.com/docs/5.3/getting-started/introduction/
 
 
 ![alt](https://github.com/caovankhanh2005/myweb09/blob/main/img/output_US5_7.png)
+
+
+
+##  User story 8: ORM
+
+ORM là kĩ thuật làm việc với cơ sở dữ liệu bằng đối tượng
+
+### code
+```
+php artisan key:generate
+php artisan migrate
+php artisan db:seed
+```
+
+1. Student Model
+Class Student extends Model {
+
+}
+
+```
+php artisan key:generate
+```
+2. Student table
+```
+php artisan make:migration create_Students_table
+
+```
+2 methods:
++ Up
+```
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('_students', function (Blueprint $table) {
+            $table->id();
+            $table->timestamps();
+            $table->string('StudentID');
+            $table->string('StudentName');
+            $table->string('StudentAddress');
+        });
+    }
+```
++ Down
+```
+ public function down(): void
+    {
+        Schema::dropIfExists('_students');
+    }
+```
+3. Cho dữ liệu vào DatabaseSeeder
+```
+php artisan db:seed
+
+```
+Data:
+```
+Students::create(
+            [
+            'StudentID' => '01',
+            'StudentName' => 'Nguyen Van A',
+            'StudentAddress'=> 'Ha Noi',
+            ],
+            [
+            'StudentID' => '02',
+            'StudentName' => 'Nguyen Van B',
+            'StudentAddress'=> 'Ha Nam',
+            ]
+         );
+```
+### Review
+
+![alt](https://github.com/tuanmanh205/myWebN09/blob/main/img/Screenshot%202025-09-12%20090333.png)
+
+##  User story 9: CRUD
+1. Định nghĩa
+Là 4 thao tác cơ bản khi làm việc với dữ liệu (Create-Read-Update-Delete)
+
+2. Code
+
+Read StudentController
+```
+class StudentController extends Controller
+{
+    public function readStudent()
+    {
+        $student = Student::All();
+        return view('Student', compact('student'));
+    }
+}
+```
+
+Student.blade.php
+```
+<div>
+  
+@foreach($student as $st)
+
+<div class ="row">
+<div class ="col"> {{$st -> studentName}}</div>
+<div class ="col"> {{$st -> studentAddress}}</div>
+
+</div>
+
+@endforeach
+</div>
+```
+### Review
