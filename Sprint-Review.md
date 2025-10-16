@@ -447,7 +447,9 @@ Xử lý đăng ký/đăng nhập của wep
 ![alt](url
 <img width="930" height="578" alt="image" src="https://github.com/user-attachments/assets/832be08f-f006-4548-ae97-0b203517e687" />
 )
-File Layout chính – layouts/app.blade.php
+2.File Layout chính – layouts/app.blade.php
+
+```
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -476,7 +478,11 @@ File Layout chính – layouts/app.blade.php
     </div>
 </body>
 </html>
-View kế thừa layout – ví dụ auth/login.blade.php
+```
+
+3.View kế thừa layout – ví dụ auth/login.blade.php
+
+```
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -526,13 +532,19 @@ View kế thừa layout – ví dụ auth/login.blade.php
    
 </body>
 </html>
+```
+
 Một vài cú pháp Blade quan trọng
 
-Screenshot 2025-10-16 at 6 09 13 PM
-Sprint Meeting 7
+![alt](url
+<img width="1306" height="808" alt="image" src="https://github.com/user-attachments/assets/95424e07-fa46-43b6-bd5b-fba85df9b718" />
+)
+# Sprint Meeting 7
 RESTful API là một kiểu giao tiếp giữa client và server (thường qua HTTP) tuân theo các nguyên tắc REST (Representational State Transfer)
 Client (frontend, app di động, Postman, v.v.) gửi yêu cầu (request) đến server.
 Server (Laravel) trả về dữ liệu (response), thường ở dạng JSON.
+
+```
 // ============================================================
     // ============== RESTful API (cho SportX app) ================
     // ============================================================
@@ -585,16 +597,30 @@ Server (Laravel) trả về dữ liệu (response), thường ở dạng JSON.
         $product->delete();
         return response()->json(['message' => 'Product deleted successfully'], 200);
     }
+```
+
+
+```
 Route::get('/products', [ProductController::class, 'apiIndex']);
 Route::get('/products/{id}', [ProductController::class, 'apiShow']);
 Route::post('/products', [ProductController::class, 'apiStore']);
 Route::put('/products/{id}', [ProductController::class, 'apiUpdate']);
 Route::delete('/products/{id}', [ProductController::class, 'apiDestroy']);
-User Story 14: Restful API (get)
-Screenshot 2025-10-16 at 6 43 37 PM
-User Story 15: Restful API (Post)
-Screenshot 2025-10-16 at 7 38 18 PM
-User Story 16: Restful API (PUT)
-Screenshot 2025-10-16 at 7 40 41 PM
-User Story 17: Restful API (DELETE)
-Screenshot 2025-10-16 at 7 45 03 PM
+```
+
+## User Story 14: Restful API (get)
+![alt](url
+<img width="3350" height="1478" alt="image" src="https://github.com/user-attachments/assets/308fd701-a3de-4438-930a-548c6f97f8d5" />
+)
+## User Story 15: Restful API (Post)
+![alt](url
+<img width="2464" height="1472" alt="image" src="https://github.com/user-attachments/assets/131c30fd-3878-4f3b-a8df-a287d6250438" />
+)
+## User Story 16: Restful API (PUT)
+![alt](url
+<img width="2484" height="1648" alt="image" src="https://github.com/user-attachments/assets/93cc5339-ab8f-40a3-a665-0f40c3084f8d" />
+)
+## User Story 17: Restful API (DELETE)
+![alt](url
+<img width="2492" height="1604" alt="image" src="https://github.com/user-attachments/assets/88a053ac-d3b3-4e04-a093-698dc574f2ad" />
+)
