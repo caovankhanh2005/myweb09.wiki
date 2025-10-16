@@ -329,3 +329,272 @@ def delete_patient(patient_id):
         db.session.commit()
     return patient
 ```
+## User Story 11: Middlewere
+Đây là một phần rất quan trọng để kiểm soát việc truy cập và bảo vệ route (đặc biệt là phần Authentication, phân quyền admin/user, v.v.).
+
+app/Http/Middleware/RedirectIfAuthenticated.php
+
+```
+<?php
+
+namespace App\Http\Middleware;
+
+use App\Providers\RouteServiceProvider;
+use Closure;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Symfony\Component\HttpFoundation\Response;
+
+class RedirectIfAuthenticated
+{
+    /**
+     * Handle an incoming request.
+     *
+     * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
+     */
+    public function handle(Request $request, Closure $next, string ...$guards): Response
+    {
+        $guards = empty($guards) ? [null] : $guards;
+
+        foreach ($guards as $guard) {
+            if (Auth::guard($guard)->check()) {
+                return redirect(RouteServiceProvider::HOME);
+            }
+        }
+
+        return $next($request);
+    }
+}
+```
+
+## User Story 12: Authentication
+Authentication (xác thực người dùng) trong project
+
+```
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
+
+class AuthController extends Controller
+{
+    // Hiển thị form đăng nhập
+    public function showLogin()
+    {
+        return view('auth.login');
+    }
+
+    // Xử lý đăng nhập
+    public function login(Request $request)
+    {
+        $credentials = $request->only('email', 'password');
+
+        if (Auth::attempt($credentials)) {
+            $request->session()->regenerate();
+            return redirect()->route('home');
+        }
+
+        return back()->withErrors([
+            'email' => 'Sai email hoặc mật khẩu.',
+        ]);
+    }
+
+    // Hiển thị form đăng ký
+    public function showRegister()
+    {
+        return view('auth.register');
+    }
+
+    // Xử lý đăng ký
+    public function register(Request $request)
+    {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:users',
+            'password' => 'required|min:6|confirmed',
+        ]);
+
+        $user = User::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'password' => Hash::make($request->password),
+        ]);
+
+        Auth::login($user);
+
+        return redirect()->route('home');
+    }
+
+    // Đăng xuất
+    public function logout(Request $request)
+    {
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+        return redirect()->route('login');
+    }
+}
+```
+
+Xử lý đăng ký/đăng nhập của wep
+
+## User Story 13: Blade template
+1.Cấu trúc Blade Template trong project
+![alt](url
+<img width="930" height="578" alt="image" src="https://github.com/user-attachments/assets/832be08f-f006-4548-ae97-0b203517e687" />
+)
+File Layout chính – layouts/app.blade.php
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@yield('title')</title>
+    <link href="https://unpkg.com/tailwindcss@^2/dist/tailwind.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.8.2/dist/alpine.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+</head>
+<body>
+    <div class="flex flex-row">
+        <div class="w-64 h-screen bg-blue-800 sticky top-0 text-white">
+            <div class="p-4 text-center text-xl font-bold">Admin</div>
+            <a href="{{ route('admin/products') }}" class="block p-4 hover:bg-blue-600">
+                <i class="bi bi-house-door-fill"></i> Home
+            </a>
+            <div class="my-4 "></div>
+            <a href="{{ route('logout') }}" class="block p-4 hover:bg-blue-600">
+                <i class="bi bi-box-arrow-in-right"></i> Logout
+            </a>
+        </div>
+        <div class="flex-1 p-8">
+            @yield('contents')
+        </div>
+    </div>
+</body>
+</html>
+View kế thừa layout – ví dụ auth/login.blade.php
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet"  href="{{ asset('css/login.css') }}">
+    <title>Login</title>
+</head>
+<body>
+    <section>
+        <div class="box">
+            <h1>Sign In</h1>
+
+            <form action="{{route('login.action')}}" method="post" class="box-log">
+                @csrf
+                <div class="box-log-lbl">
+                    <label for="email">Email</label>
+                    <input type="text" name="email" id="email" required="">
+                </div>
+                
+                <div class="box-log-lbl">
+                    <label for="password">Password</label>
+                    <input type="password" name="password" id="password" required="">
+                    @if (session('error'))
+                        <span class="error-message">{{ session('error') }}</span>
+                    @endif
+                </div>
+
+                <div class="box-check">
+                    <div class="checkbox">
+                        <div>
+                            <input type="checkbox" name="remember" id="remember">
+                        </div>
+                        <div>
+                            <label for="remember">Remember me</label>
+                        </div>
+                    </div>
+                    <a href="#">Forget password?</a>
+                </div>
+                <button>Sign In</button>
+                <p>Don't have an account yet? <a href="{{route('register')}}">Sign up</a></p>
+            </form>
+        </div>
+    </section>
+
+   
+</body>
+</html>
+Một vài cú pháp Blade quan trọng
+
+Screenshot 2025-10-16 at 6 09 13 PM
+Sprint Meeting 7
+RESTful API là một kiểu giao tiếp giữa client và server (thường qua HTTP) tuân theo các nguyên tắc REST (Representational State Transfer)
+Client (frontend, app di động, Postman, v.v.) gửi yêu cầu (request) đến server.
+Server (Laravel) trả về dữ liệu (response), thường ở dạng JSON.
+// ============================================================
+    // ============== RESTful API (cho SportX app) ================
+    // ============================================================
+
+    public function apiIndex()
+    {
+        return response()->json(Product::orderBy('created_at', 'desc')->get(), 200);
+    }
+
+    public function apiShow($id)
+    {
+        $product = Product::find($id);
+        if (!$product) {
+            return response()->json(['message' => 'Product not found'], 404);
+        }
+
+        return response()->json($product, 200);
+    }
+
+    public function apiStore(Request $request)
+    {
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'price' => 'required|numeric|min:0',
+            'image_url' => 'nullable|string', // Nếu bạn upload qua API thì dùng URL
+        ]);
+
+        $product = Product::create($validated);
+        return response()->json($product, 201);
+    }
+
+    public function apiUpdate(Request $request, $id)
+    {
+        $product = Product::find($id);
+        if (!$product) {
+            return response()->json(['message' => 'Product not found'], 404);
+        }
+
+        $product->update($request->only(['title', 'price', 'image_url']));
+        return response()->json($product, 200);
+    }
+
+    public function apiDestroy($id)
+    {
+        $product = Product::find($id);
+        if (!$product) {
+            return response()->json(['message' => 'Product not found'], 404);
+        }
+
+        $product->delete();
+        return response()->json(['message' => 'Product deleted successfully'], 200);
+    }
+Route::get('/products', [ProductController::class, 'apiIndex']);
+Route::get('/products/{id}', [ProductController::class, 'apiShow']);
+Route::post('/products', [ProductController::class, 'apiStore']);
+Route::put('/products/{id}', [ProductController::class, 'apiUpdate']);
+Route::delete('/products/{id}', [ProductController::class, 'apiDestroy']);
+User Story 14: Restful API (get)
+Screenshot 2025-10-16 at 6 43 37 PM
+User Story 15: Restful API (Post)
+Screenshot 2025-10-16 at 7 38 18 PM
+User Story 16: Restful API (PUT)
+Screenshot 2025-10-16 at 7 40 41 PM
+User Story 17: Restful API (DELETE)
+Screenshot 2025-10-16 at 7 45 03 PM
