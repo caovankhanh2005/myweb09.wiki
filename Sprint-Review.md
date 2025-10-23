@@ -1,7 +1,7 @@
 # Sprint Review
 # Review user stories of Sprint on 22 August 2025
 
-OK
+
 
 # The 2nd Sprint Tasks:
 
@@ -27,6 +27,24 @@ Functions: Functions are defined using the function keyword followed by a name a
 
 Review Outcome: The user story was successfully completed. All the key elements of PHP syntax were clearly understood, including variables, operators, loops, and control structures. php Syntax
 
+```
+$duong = "Duong";
+        echo $duong . "<br>";
+
+        $age = 19;
+        if ($age > 18) {    
+            echo "Du tuoi bau cu<br>";
+        } else {
+            echo "Khong du tuoi<br>";
+        }
+
+        $a = 5;
+        $b = 10;
+        $sum = $a + $b;
+        echo "sum = $sum<br>";
+```
+<img width="1026" height="324" alt="image" src="https://github.com/user-attachments/assets/bcdb509f-7b9a-4e1c-81be-03491111d747" />
+
 # User Story 2:
 
 php programming Control The goal of this user story was to explore how PHP manages program flow, including loops, conditional statements, and function control.
@@ -44,6 +62,37 @@ Break & Continue: These keywords allow control over the flow of loops, with brea
 Function Calls: Functions were discussed as a method for breaking up code into reusable pieces, with the return statement used to output values.
 
 Review Outcome: The task was completed successfully. All concepts related to control structures in PHP were covered effectively, and understanding of how to manage control flow in PHP was demonstrated.
+
+```class Test extends Controller
+{
+    public function index()
+    {
+        $age = 20;
+        $output = '';
+
+        // If - else
+        if ($age >= 18) {
+            $output .= "Bạn đã đủ tuổi trưởng thành.";
+        } else {
+            $output .= "Bạn chưa đủ tuổi.";
+        }
+
+        $output .= "<br>Số từ 1 đến 5: ";
+        for ($i = 1; $i <= 5; $i++) {
+            $output .= $i . " ";
+        }
+
+        $colors = ["Đỏ", "Xanh", "Vàng"];
+        $output .= "<br>Màu sắc: ";
+        foreach ($colors as $color) {
+            $output .= $color . " ";
+        }
+
+        return $output;
+    }
+}
+```
+<img width="1072" height="380" alt="image" src="https://github.com/user-attachments/assets/080486a0-1dba-4397-aedc-2448dc1ae4f2" />
 
 # User Story 3:
 
@@ -63,6 +112,56 @@ _ Calling Methods: Methods are invoked using the object or the class name, depen
 
 Review Outcome: This user story was completed successfully. The concept of methods, including access modifiers and static methods, was well understood.
 
+```
+class Test extends Controller
+{
+    public function index()
+    {
+        $age = 20;
+        $output = '';
+
+        // If - else
+        if ($age >= 18) {
+            $output .= "Bạn đã đủ tuổi trưởng thành.<br>";
+        } else {
+            $output .= "Bạn chưa đủ tuổi.<br>";
+        }
+
+        // Vòng lặp for
+        $output .= "Số từ 1 đến 5: ";
+        for ($i = 1; $i <= 5; $i++) {
+            $output .= $i . " ";
+        }
+        $output .= "<br>";
+
+        // Foreach
+        $colors = ["Đỏ", "Xanh", "Vàng"];
+        $output .= "Màu sắc: ";
+        foreach ($colors as $color) {
+            $output .= $color . " ";
+        }
+        $output .= "<br>";
+
+        // Dùng Calculator
+        $calc = new Calculator();
+        $output .= "5 + 3 = " . $calc->add(5, 3) . "<br>";
+        $output .= "5 - 3 = " . $calc->subtract(5, 3);
+
+        return $output;
+    }
+}
+
+class Calculator {
+    public function add($a, $b) {
+        return $a + $b;
+    }
+
+    public function subtract($a, $b) {
+        return $a - $b;
+    }
+}
+```
+<img width="1270" height="490" alt="image" src="https://github.com/user-attachments/assets/d418904d-19e7-40d8-9042-9a4aa33cedfc" />
 
 
 # User Story 4:
@@ -88,6 +187,43 @@ Review Outcome: This user story was successfully completed. PHP's role in web de
 # Sprint Meeting 3: <Module & Review>
 
 # User Strong 5: Route
+```
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\CartController;
+use App\Http\Controllers\SearchController;
+
+Route::get('/', [HomeController::class, 'index'])->name('home');
+
+// Đăng nhập / đăng ký
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+Route::post('/login', [AuthController::class, 'login']);
+Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+Route::post('/register', [AuthController::class, 'register']);
+Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
+
+// Quản lý sản phẩm
+Route::get('/products', [ProductController::class, 'index'])->name('products.index');
+Route::get('/products/{id}', [ProductController::class, 'detail'])->name('products.detail');
+Route::get('/products/{id}/edit', [ProductController::class, 'edit'])->name('products.edit');
+Route::post('/products/{id}', [ProductController::class, 'update'])->name('products.update');
+
+// Giỏ hàng
+Route::get('/cart', [CartController::class, 'index'])->name('cart');
+Route::post('/cart/add/{id}', [CartController::class, 'add'])->name('cart.add');
+
+// Trang admin
+Route::middleware(['auth', 'userAccess:admin'])->group(function () {
+    Route::get('/admin', [AdminController::class, 'index'])->name('admin.dashboard');
+    Route::get('/admin/products', [AdminController::class, 'manageProducts'])->name('admin.products');
+});
+
+// Tìm kiếm
+Route::get('/search', [SearchController::class, 'search'])->name('search');
+```
 
 ## Route Introduction
 Điều khiển / định tuyến bộ điều khiển (Controller) thực hiện gửi dữ liệu (Model) ra bộ hiển hiển thị (View).
@@ -105,18 +241,95 @@ SinhvienController.php
 Path: App\Http\Controllers\SinhvienController
 
 ```
-php artisan make:controller SinhvienController
+<?php
 
-class SinhvienController extends Controller
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Category;
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+
+class CategoryController extends Controller
 {
-    public function hienthiSinhvien(){
-      
-      $diachi ="Dai hoc Phenika";
-    
-        return(view('SinhVien', compact('diachi')));
+    public function index()
+    {
+        $categories = Category::withCount('products')->paginate(10);
+        return view('admin.pages.categories.index', compact('categories'));
+    }
+
+    public function create()
+    {
+        return view('admin.pages.categories.create');
+    }
+
+    public function store(Request $request)
+    {
+        $request->validate(
+            [
+                'name' => 'required|string|max:255|unique:categories',
+                'description' => 'nullable|string',
+            ],
+            [
+                'name.required' => 'Tên danh mục là bắt buộc.',
+                'name.unique' => 'Tên danh mục đã tồn tại.',
+                'description.string' => 'Mô tả phải là một chuỗi.',
+            ]
+        );
+
+        Category::create([
+            'name' => $request->name,
+            'slug' => Str::slug($request->name),
+            'description' => $request->description,
+        ]);
+
+        if ($request->ajax()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Tạo danh mục thành công',
+                'redirect' => route('admin.categories.index')
+            ]);
+        }
+
+        return redirect()->route('admin.categories.index')->with('success', 'Tạo danh mục thành công');
+    }
+
+    public function edit(Category $category)
+    {
+        return view('admin.pages.categories.edit', compact('category'));
+    }
+
+    public function update(Request $request, Category $category)
+    {
+        $request->validate([
+            'name' => 'required|string|max:255|unique:categories,name,' . $category->id,
+            'description' => 'nullable|string',
+        ]);
+
+        $category->update([
+            'name' => $request->name,
+            'slug' => Str::slug($request->name),
+            'description' => $request->description,
+        ]);
+
+        if ($request->ajax()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Cập nhật danh mục thành công',
+                'redirect' => route('admin.categories.index')
+            ]);
+        }
+
+        return redirect()->route('admin.categories.index')->with('success', 'Cập nhật danh mục thành công');
+    }
+
+    public function destroy(Category $category)
+    {
+        $category->delete();
+
+        return redirect()->route('admin.categories.index')->with('success', 'Xóa danh mục thành công');
     }
 }
-
 
 ```
 # User Story 7: View
@@ -129,7 +342,81 @@ Giao diện cho đầu vào dữ liệu người dùng.
 Resources\Views\SinhVien.blade.php
 
 ```
-php artisan make:view SinhVien
+@extends('layouts.user')
+
+@section('title', 'Home')
+
+<link rel="stylesheet" href="{{ asset('css/home.css') }}">
+
+@section('contents')
+
+<main class="container">
+    @if(isset($query))
+        <h2 class="text-lg font-semibold mb-4">Kết quả tìm kiếm cho: "{{ $query }}"</h2>
+    @endif
+
+    <div class="product-grid">
+        @if($products->count() > 0)
+            @foreach($products as $product)
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="{{ asset('storage/' . $product->image_url) }}" alt="{{ $product->title }}" class="product-image">
+                    </div>
+
+                    <div class="product-content">
+                        <h2 class="product-title">{{ $product->title }}</h2>
+                        <p class="product-price">{{ number_format($product->price, 0, ',', '.') }} VNĐ</p>
+                        <div class="product-actions">
+                            <a href="{{ route('product.detail', ['id' => $product->id]) }}" class="btn-detail">
+                                <i class="fas fa-eye"></i> View Details
+                            </a>  
+                            <button type="submit" class="btn-cart">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>        
+                        
+                            
+                        </div>
+                    </div>
+                </div>
+            @endforeach
+        @else
+            <p class="no-products">Không tìm thấy sản phẩm nào.</p>
+        @endif
+    </div>
+</main>
+<script>
+    function addToCart(productId) {
+        fetch(`/cart/add/${productId}`, { method: 'POST', headers: { 'X-CSRF-TOKEN': '{{ csrf_token() }}' } })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                updateCartUI();
+                alert('Sản phẩm đã được thêm vào giỏ hàng!');
+            }
+        });
+    }
+
+    function updateCart(formElement) {
+    let formData = new FormData(formElement);
+    let actionUrl = formElement.action;
+
+    fetch(actionUrl, {
+        method: "POST",
+        body: formData,
+        headers: { "X-CSRF-TOKEN": '{{ csrf_token() }}' }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            updateCartUI();
+            setTimeout(() => { Alpine.store('cart').openCart = true; }, 100);
+        }
+    });
+}
+
+</script>
+
+@endsection
 ```
 do SinhVienController điều khiển
 
@@ -336,35 +623,25 @@ app/Http/Middleware/RedirectIfAuthenticated.php
 
 ```
 <?php
-
 namespace App\Http\Middleware;
 
-use App\Providers\RouteServiceProvider;
+
 use Closure;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Symfony\Component\HttpFoundation\Response;
 
-class RedirectIfAuthenticated
+class AdminMiddleware
 {
-    /**
-     * Handle an incoming request.
-     *
-     * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
-     */
-    public function handle(Request $request, Closure $next, string ...$guards): Response
+    public function handle(Request $request, Closure $next)
     {
-        $guards = empty($guards) ? [null] : $guards;
 
-        foreach ($guards as $guard) {
-            if (Auth::guard($guard)->check()) {
-                return redirect(RouteServiceProvider::HOME);
-            }
+        if (!auth()->check() || !auth()->user()->isAdmin()) {
+            abort(403);
         }
 
         return $next($request);
     }
 }
+
 ```
 
 ## User Story 12: Authentication
@@ -373,50 +650,36 @@ Authentication (xác thực người dùng) trong project
 ```
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Auth;
 
+use App\Http\Controllers\Controller;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use App\Models\User;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Auth\Events\Registered;
+use Illuminate\Validation\Rules;
 
 class AuthController extends Controller
 {
-    // Hiển thị form đăng nhập
-    public function showLogin()
+    public function register()
     {
-        return view('auth.login');
+        return view('client.pages.auth.register');
     }
 
-    // Xử lý đăng nhập
-    public function login(Request $request)
+    public function registerStore(Request $request)
     {
-        $credentials = $request->only('email', 'password');
-
-        if (Auth::attempt($credentials)) {
-            $request->session()->regenerate();
-            return redirect()->route('home');
-        }
-
-        return back()->withErrors([
-            'email' => 'Sai email hoặc mật khẩu.',
-        ]);
-    }
-
-    // Hiển thị form đăng ký
-    public function showRegister()
-    {
-        return view('auth.register');
-    }
-
-    // Xử lý đăng ký
-    public function register(Request $request)
-    {
-        $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users',
-            'password' => 'required|min:6|confirmed',
-        ]);
+        $request->validate(
+            [
+                'name' => ['required', 'string', 'max:255'],
+                'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
+                'password' => ['required', 'string', 'min:8'],
+            ],
+            [
+                'email.unique' => 'Email đã tồn tại.',
+                'password.min' => 'Mật khẩu phải có ít nhất 8 ký tự.',
+            ]
+        );
 
         $user = User::create([
             'name' => $request->name,
@@ -426,16 +689,43 @@ class AuthController extends Controller
 
         Auth::login($user);
 
-        return redirect()->route('home');
+        return redirect()->route('home')->with('success', 'Đăng ký tài khoản thành công!');
     }
 
-    // Đăng xuất
+    public function login()
+    {
+        return view('client.pages.auth.login');
+    }
+
+    public function loginStore(Request $request)
+    {
+        $credentials = $request->validate([
+            'email' => ['required', 'string', 'email'],
+            'password' => ['required', 'string'],
+        ], [
+            'email.required' => 'Email là bắt buộc.',
+            'password.required' => 'Mật khẩu là bắt buộc.',
+        ]);
+
+        if (Auth::attempt($credentials, $request->boolean('remember'))) {
+            $request->session()->regenerate();
+
+            return redirect()->intended(route('home'));
+        }
+
+        return back()->withErrors([
+            'email' => 'Thông tin đăng nhập không khớp.',
+        ])->onlyInput('email');
+    }
+
     public function logout(Request $request)
     {
-        Auth::logout();
+        Auth::guard('web')->logout();
+
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        return redirect()->route('login');
+
+        return redirect('/');
     }
 }
 ```
