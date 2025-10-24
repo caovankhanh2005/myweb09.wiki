@@ -899,18 +899,9 @@ Route::delete('/products/{id}', [ProductController::class, 'apiDestroy']);
 ```
 
 ## User Story 14: Restful API (get)
-![alt](url
-<img width="3350" height="1478" alt="image" src="https://github.com/user-attachments/assets/308fd701-a3de-4438-930a-548c6f97f8d5" />
-)
+
 ## User Story 15: Restful API (Post)
-![alt](url
-<img width="2464" height="1472" alt="image" src="https://github.com/user-attachments/assets/131c30fd-3878-4f3b-a8df-a287d6250438" />
-)
+
 ## User Story 16: Restful API (PUT)
-![alt](url
-<img width="2484" height="1648" alt="image" src="https://github.com/user-attachments/assets/93cc5339-ab8f-40a3-a665-0f40c3084f8d" />
-)
+
 ## User Story 17: Restful API (DELETE)
-![alt](url
-<img width="2492" height="1604" alt="image" src="https://github.com/user-attachments/assets/88a053ac-d3b3-4e04-a093-698dc574f2ad" />
-)
